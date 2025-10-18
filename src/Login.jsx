@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "./firebase"; // Ensure firebase.js exports auth
+import { auth } from "./firebase"; 
 import Navbar from "./Navbar";
-import "./Auth.css"; // Ensure this is imported
+import "./Auth.css"; 
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -16,12 +16,12 @@ const Login = () => {
     setError(null);
 
     try {
-      console.log("Attempting to sign in with email:", email); // Debug log
+      console.log("Attempting to sign in with email:", email); 
       await signInWithEmailAndPassword(auth, email, password);
       console.log("Sign-in successful, redirecting to /home");
       navigate("/home");
     } catch (err) {
-      console.error("Sign-in error:", err.code, err.message); // Debug log
+      console.error("Sign-in error:", err.code, err.message); 
       let errorMsg = "Invalid email or password. Please try again.";
       if (err.code === "auth/user-not-found") errorMsg = "No account found with this email.";
       else if (err.code === "auth/wrong-password") errorMsg = "Incorrect password.";

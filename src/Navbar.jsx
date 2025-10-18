@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const handlePost = () => {
-    alert("Please login to post."); // Placeholder as per task focus
+    alert("Please login to post."); 
   };
 
   return (
